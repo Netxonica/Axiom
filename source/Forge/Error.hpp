@@ -66,7 +66,7 @@ namespace Axiom::Forge
             content += Core::Style::Problem;
             content += " at ";
             content += Core::Style::Path;
-            content += path;
+            content += path.string();
             switch(m_code)
             {
                 case 0u:
@@ -88,7 +88,7 @@ namespace Axiom::Forge
                     content += Core::Style::Normal;
                     content += " starting at ";
                     content += Core::Style::Path;
-                    content += path;
+                    content += path.string();
                     content.append(1uz, ':');
                     m_start.stringify(content);
                     content += Core::Style::Normal;
@@ -134,7 +134,7 @@ namespace Axiom::Forge
                     content += Core::Style::Normal;
                     content += " to end the multi-line comment starting at ";
                     content += Core::Style::Path;
-                    content += path;
+                    content += path.string();
                     content.append(1uz, ':');
                     m_start.stringify(content);
                     content += Core::Style::Normal;
@@ -147,7 +147,7 @@ namespace Axiom::Forge
                     content += Core::Style::Normal;
                     content += " to end the multi-line comment starting at ";
                     content += Core::Style::Path;
-                    content += path;
+                    content += path.string();
                     content.append(1uz, ':');
                     m_start.stringify(content);
                     content += Core::Style::Normal;
