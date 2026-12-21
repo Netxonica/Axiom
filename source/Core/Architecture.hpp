@@ -2,6 +2,7 @@
 #ifndef axiom_header_guard_core_architecture
 #define axiom_header_guard_core_architecture
 #include <cstdint>
+#include <utility>
 #include <string_view>
 
 namespace Axiom::Core
@@ -23,6 +24,7 @@ namespace Axiom::Core
             case Amd64:
                 return "amd64";
         }
+        std::unreachable();
     }
 }
 

@@ -2,6 +2,7 @@
 #ifndef axiom_header_guard_core_system
 #define axiom_header_guard_core_system
 #include <cstdint>
+#include <utility>
 #include <string_view>
 
 namespace Axiom::Core
@@ -25,6 +26,7 @@ namespace Axiom::Core
             case Windows:
                 return "windows";
         }
+        std::unreachable();
     }
 }
 
