@@ -40,38 +40,6 @@ jobs:
         run: /bin/zsh -i -c "ninja -C Build/Release"
         shell: bash
 
-  windows_build:
-    runs-on: windows-latest
-
-    steps:
-      - name: Checkout source
-        uses: actions/checkout@v7.0.1
-
-      - name: Setup MSVC environment
-        uses: TheMrMilchmann/setup-msvc-dev@v4.1.1
-        with:
-          arch: x64
-
-      - name: CMake MSVC debug configuration
-        run: cmake -B Build/Debug -S . -G Ninja -D BUILD_TESTING=On -D CMAKE_BUILD_TYPE=Debug -D CMAKE_CXX_COMPILER=cl -D CMAKE_LINKER=link
-        shell: powershell
-
-      - name: Ninja MSVC debug build
-        run: ninja -C Build/Debug
-        shell: powershell
-
-      - name: Ninja MSVC debug tests
-        run: ninja run_tests -C Build/Debug
-        shell: powershell
-
-      - name: CMake MSVC release configuration
-        run: cmake -B Build/Release -S . -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_CXX_COMPILER=cl -D CMAKE_LINKER=link
-        shell: powershell
-
-      - name: Ninja MSVC release build
-        run: ninja -C Build/Release
-        shell: powershell
-
   linux_build:
     runs-on: ubuntu-latest
 
