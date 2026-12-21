@@ -24,16 +24,20 @@ jobs:
         run: /bin/zsh -i -c "cmake -B Build/Debug -S . -G Ninja -D BUILD_TESTING=On -D CMAKE_BUILD_TYPE=Debug -D CMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++ -D CMAKE_LINKER=/opt/homebrew/opt/lld/bin/lld"
         shell: bash
 
-      - name: CMake Clang debug build
-        run: /bin/zsh -i -c "cmake --build Build/Debug --target AXIOM_RUN_TESTS"
+      - name: Ninja Clang debug build
+        run: /bin/zsh -i -c "ninja -C Build/Debug"
+        shell: bash
+
+      - name: CMake Clang debug tests
+        run: /bin/zsh -i -c "ninja run_tests -C Build/Debug"
         shell: bash
 
       - name: CMake Clang release configuration
         run: /bin/zsh -i -c "cmake -B Build/Release -S . -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++ -D CMAKE_LINKER=/opt/homebrew/opt/lld/bin/lld"
         shell: bash
 
-      - name: CMake Clang release build
-        run: /bin/zsh -i -c "cmake --build Build/Release"
+      - name: Ninja Clang release build
+        run: /bin/zsh -i -c "ninja -C Build/Release"
         shell: bash
 
   windows_build:
@@ -52,16 +56,20 @@ jobs:
         run: cmake -B Build/Debug -S . -G Ninja -D BUILD_TESTING=On -D CMAKE_BUILD_TYPE=Debug -D CMAKE_CXX_COMPILER=cl -D CMAKE_LINKER=link
         shell: powershell
 
-      - name: CMake MSVC debug build
-        run: cmake --build Build/Debug --target AXIOM_RUN_TESTS
+      - name: Ninja MSVC debug build
+        run: ninja -C Build/Debug
+        shell: powershell
+
+      - name: Ninja MSVC debug tests
+        run: ninja run_tests -C Build/Debug
         shell: powershell
 
       - name: CMake MSVC release configuration
         run: cmake -B Build/Release -S . -G Ninja -D CMAKE_BUILD_TYPE=Release -D CMAKE_CXX_COMPILER=cl -D CMAKE_LINKER=link
         shell: powershell
 
-      - name: CMake MSVC release build
-        run: cmake --build Build/Release
+      - name: Ninja MSVC release build
+        run: ninja -C Build/Release
         shell: powershell
 
   linux_build:
@@ -100,14 +108,18 @@ jobs:
         run: cmake -B Build/Debug -S . -G Ninja -D BUILD_TESTING=On -D CMAKE_BUILD_TYPE=Debug
         shell: bash
 
-      - name: CMake GCC debug build
-        run: cmake --build Build/Debug --target AXIOM_RUN_TESTS
+      - name: Ninja GCC debug build
+        run: ninja -C Build/Debug
+        shell: bash
+
+      - name: Ninja GCC debug tests
+        run: ninja run_tests -C Build/Debug
         shell: bash
 
       - name: CMake GCC release configuration
         run: cmake -B Build/Release -S . -G Ninja -D CMAKE_BUILD_TYPE=Release
         shell: bash
 
-      - name: CMake GCC release build
-        run: cmake --build Build/Release
+      - name: Ninja GCC release build
+        run: ninja -C Build/Release
         shell: bash
