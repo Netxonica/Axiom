@@ -21,22 +21,22 @@ namespace Axiom::Core
         }
         else if(not Folder::Exists(cache))
         {
-            Error{21uz, name, cache.string().c_str()}.report();
+            Error{21uz, name, cache.c_str()}.report();
             return std::nullopt;
         }
         else if(not Folder::Exists(output))
         {
-            Error{22uz, name, output.string().c_str()}.report();
+            Error{22uz, name, output.c_str()}.report();
             return std::nullopt;
         }
         else if(not Folder::Exists(source))
         {
-            Error{23uz, name, source.string().c_str()}.report();
+            Error{23uz, name, source.c_str()}.report();
             return std::nullopt;
         }
         else if(not File::Exists(forge))
         {
-            Error{24uz, name, forge.string().c_str()}.report();
+            Error{24uz, name, forge.c_str()}.report();
             return std::nullopt;
         }
         return Formula{std::move(cache), std::move(output), std::move(source), std::move(forge)};

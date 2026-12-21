@@ -66,7 +66,7 @@ namespace Axiom::Forge
             content += Core::Style::Problem;
             content += " at ";
             content += Core::Style::Path;
-            content += path.string();
+            content += path;
             switch(m_code)
             {
                 case 0u:
