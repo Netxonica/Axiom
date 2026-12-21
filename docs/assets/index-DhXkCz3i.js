@@ -436,17 +436,21 @@ The objective is to avoid performing the same semantic analysis repeatedly when 
 
 Ideally, compilation complexity should approach:
 
-\\\\[ O(N + KD) \\\\]
+$$
+O(N + KD)
+$$
 
 Rather than:
 
-\\\\[ O(KN) \\\\]
+$$
+O(KN)
+$$
 
 Where:
 
-- \\\\(N\\\\) is the size of the generic definition.
-- \\\\(K\\\\) is the number of instantiations.
-- \\\\(D\\\\) is the number of branching points requiring specializations.
+- $N$ is the size of the generic definition.
+- $K$ is the number of instantiations.
+- $D$ is the number of branching points requiring specializations.
 
 ### **9. Actionable Diagnostics**
 
