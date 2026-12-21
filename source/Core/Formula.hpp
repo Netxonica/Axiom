@@ -16,7 +16,7 @@ namespace Axiom::Core
 
         explicit consteval Formula(const Formula&) noexcept = delete;
 
-        constexpr Formula(Formula&& other) noexcept = default;
+        Formula(Formula&& other) noexcept = default;
 
         consteval auto operator=(const Formula&) noexcept -> Formula& = delete;
 
