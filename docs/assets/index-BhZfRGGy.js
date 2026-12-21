@@ -337,7 +337,7 @@ ${e}</tr>
 `}tablecell(e){let t=this.parser.parseInline(e.tokens),n=e.header?`th`:`td`;return(e.align?`<${n} align="${e.align}">`:`<${n}>`)+t+`</${n}>
 `}strong({tokens:e}){return`<strong>${this.parser.parseInline(e)}</strong>`}em({tokens:e}){return`<em>${this.parser.parseInline(e)}</em>`}codespan({text:e}){return`<code>${ry(e,!0)}</code>`}br(e){return`<br>`}del({tokens:e}){return`<del>${this.parser.parseInline(e)}</del>`}link({href:e,title:t,text:n,tokens:r,autolink:i}){let a=i?ry(n,!0):this.parser.parseInline(r),o=ay(e);if(o===null)return a;e=ry(o,i);let s=`<a href="`+e+`"`;return t&&(s+=` title="`+ry(t)+`"`),s+=`>`+a+`</a>`}image({href:e,title:t,text:n,tokens:r}){r&&(n=this.parser.parseInline(p2(r),this.parser.textRenderer));let i=ay(e);if(i===null)return ry(n);e=i;let a=`<img src="${ry(e)}" alt="${ry(n)}"`;return t&&(a+=` title="${ry(t)}"`),a+=`>`}text(e){return`tokens`in e&&e.tokens?this.parser.parseInline(e.tokens):`escaped`in e&&e.escaped?e.text:ry(e.text)}},h2=class{parser;strong({text:e,tokens:t}){return t?this.parser.parseInline(t,this):e}em({text:e,tokens:t}){return t?this.parser.parseInline(t,this):e}codespan({text:e}){return e}del({text:e,tokens:t}){return t?this.parser.parseInline(t,this):e}html({text:e}){return e}text({text:e}){return e}link({text:e,tokens:t}){return t?this.parser.parseInline(t,this):e}image({text:e,tokens:t}){return t?this.parser.parseInline(t,this):e}br(){return`
 `}checkbox({raw:e}){return e}},g2=class e{options;renderer;textRenderer;constructor(e){this.options=e||ph,this.options.renderer=this.options.renderer||new m2,this.renderer=this.options.renderer,this.renderer.options=this.options,this.renderer.parser=this,this.textRenderer=new h2,this.textRenderer.parser=this}static parse(t,n){return new e(n).parse(t)}static parseInline(t,n){return new e(n).parseInline(t)}parse(e){this.renderer.parser=this;let t=``;for(let n=0;n<e.length;n++){let r=e[n],i=this.options.extensions?.renderers;if(i&&Object.hasOwn(i,r.type)&&i[r.type]){let e=r,n=i[e.type].call({parser:this},e);if(n!==!1||![`space`,`hr`,`heading`,`code`,`table`,`blockquote`,`list`,`checkbox`,`html`,`def`,`paragraph`,`text`].includes(e.type)){t+=n===!1?``:n??``;continue}}let a=r;switch(a.type){case`space`:t+=this.renderer.space(a);break;case`hr`:t+=this.renderer.hr(a);break;case`heading`:t+=this.renderer.heading(a);break;case`code`:t+=this.renderer.code(a);break;case`table`:t+=this.renderer.table(a);break;case`blockquote`:t+=this.renderer.blockquote(a);break;case`list`:t+=this.renderer.list(a);break;case`checkbox`:t+=this.renderer.checkbox(a);break;case`html`:t+=this.renderer.html(a);break;case`def`:t+=this.renderer.def(a);break;case`paragraph`:t+=this.renderer.paragraph(a);break;case`text`:t+=this.renderer.text(a);break;default:{let e=`Token with "`+a.type+`" type was not found.`;if(this.options.silent)return console.error(e),``;throw Error(e)}}}return t}parseInline(e,t=this.renderer){t.parser=this;let n=``;for(let r=0;r<e.length;r++){let i=e[r],a=this.options.extensions?.renderers;if(a&&Object.hasOwn(a,i.type)&&a[i.type]){let e=a[i.type].call({parser:this},i);if(e!==!1||![`escape`,`html`,`link`,`image`,`checkbox`,`strong`,`em`,`codespan`,`br`,`del`,`text`].includes(i.type)){n+=e===!1?``:e??``;continue}}let o=i;switch(o.type){case`escape`:n+=t.text(o);break;case`html`:n+=t.html(o);break;case`link`:n+=t.link(o);break;case`image`:n+=t.image(o);break;case`checkbox`:n+=t.checkbox(o);break;case`strong`:n+=t.strong(o);break;case`em`:n+=t.em(o);break;case`codespan`:n+=t.codespan(o);break;case`br`:n+=t.br(o);break;case`del`:n+=t.del(o);break;case`text`:n+=t.text(o);break;default:{let e=`Token with "`+o.type+`" type was not found.`;if(this.options.silent)return console.error(e),``;throw Error(e)}}}return n}},_2=class{options;block;constructor(e){this.options=e||ph}static passThroughHooks=new Set([`preprocess`,`postprocess`,`processAllTokens`,`emStrongMask`]);static passThroughHooksRespectAsync=new Set([`preprocess`,`postprocess`,`processAllTokens`]);preprocess(e){return e}postprocess(e){return e}processAllTokens(e){return e}emStrongMask(e){return e}provideLexer(e=this.block){return e?f2.lex:f2.lexInline}provideParser(e=this.block){return e?g2.parse:g2.parseInline}},e4=new Set([`options`,`parser`]),t4=new Set([`options`,`rules`,`lexer`]),n4=new Set([`options`,`block`]);function r4(e,t){if(Array.isArray(t))for(let n=0;n<t.length;n++)e.push(t[n]);else e.push(t)}var i4=new class{#e=0;defaults=fh();options=this.setOptions;parse=this.#t(!0);parseInline=this.#t(!1);Parser=g2;Renderer=m2;TextRenderer=h2;Lexer=f2;Tokenizer=u2;Hooks=_2;constructor(...e){this.use(...e)}walkTokens(e,t){return this.walkTokensWithExtensions(e,t,this.defaults.extensions)}walkTokensWithExtensions(e,t,n){let r=[];for(let i of e)switch(r4(r,t.call(this,i)),i.type){case`table`:{let e=i;for(let i of e.header)r4(r,this.walkTokensWithExtensions(i.tokens,t,n));for(let i of e.rows)for(let e of i)r4(r,this.walkTokensWithExtensions(e.tokens,t,n));break}case`list`:{let e=i;r4(r,this.walkTokensWithExtensions(e.items,t,n));break}default:{let e=i,a=n?.childTokens&&Object.hasOwn(n.childTokens,e.type)?n.childTokens[e.type]:void 0;a?a.forEach(i=>{if(e[i]){let a=e[i].flat(1/0);r4(r,this.walkTokensWithExtensions(a,t,n))}}):e.tokens&&r4(r,this.walkTokensWithExtensions(e.tokens,t,n))}}return r}use(...e){let t=this.defaults.extensions||{renderers:Object.create(null),childTokens:Object.create(null)};return e.forEach(e=>{let n={...e};if(n.async=this.defaults.async||n.async||!1,e.extensions&&(e.extensions.forEach(e=>{if(!e.name)throw Error(`extension name required`);if(`renderer`in e&&e.renderer){let n=e.renderer,r=t.renderers[e.name];r?t.renderers[e.name]=function(...e){let t=n.apply(this,e);return t===!1&&(t=r.apply(this,e)),t}:t.renderers[e.name]=n}if(`tokenizer`in e&&e.tokenizer){if(!e.level||e.level!==`block`&&e.level!==`inline`)throw Error(`extension level must be 'block' or 'inline'`);let n=t[e.level];n?n.unshift(e.tokenizer):t[e.level]=[e.tokenizer],e.start&&(e.level===`block`?t.startBlock?t.startBlock.push(e.start):t.startBlock=[e.start]:e.level===`inline`&&(t.startInline?t.startInline.push(e.start):t.startInline=[e.start]))}`childTokens`in e&&e.childTokens&&(t.childTokens[e.name]=e.childTokens)}),n.extensions=t),e.renderer){let t=this.defaults.renderer||new m2(this.defaults);for(let n in e.renderer){if(!(n in t)||n in Object.prototype)throw Error(`renderer '${n}' does not exist`);if(e4.has(n))continue;let r=n,i=e.renderer[r];if(i===void 0)continue;let a=t[r];t[r]=(...e)=>{let n=i.apply(t,e);return n===!1&&(n=a.apply(t,e)),n===!1?``:n??``}}n.renderer=t}if(e.tokenizer){let t=this.defaults.tokenizer||new u2(this.defaults);for(let n in e.tokenizer){if(!(n in t)||n in Object.prototype)throw Error(`tokenizer '${n}' does not exist`);if(t4.has(n))continue;let r=n,i=e.tokenizer[r];if(i===void 0)continue;let a=t[r];t[r]=(...e)=>{let n=i.apply(t,e);return n===!1&&(n=a.apply(t,e)),n}}n.tokenizer=t}if(e.hooks){let t=this.defaults.hooks||new _2;for(let n in e.hooks){if(!(n in t)||n in Object.prototype)throw Error(`hook '${n}' does not exist`);if(n4.has(n))continue;let r=n,i=e.hooks[r];if(i===void 0)continue;let a=t[r];if(_2.passThroughHooks.has(n)){let e=_2.passThroughHooksRespectAsync.has(n);t[r]=function(n){let r=(this&&typeof this==`object`?`options`in this&&this.options?this:`lexer`in this?this.lexer?.options?.hooks:void 0:void 0)??t;if(e&&r.options.async)return(async()=>{let e=await i.call(r,n);return a.call(r,e)})();let o=i.call(r,n);return a.call(r,o)}}else t[r]=function(...e){let n=this&&typeof this==`object`&&this.options?this:t;if(n.options.async)return(async()=>{let t=await i.apply(n,e);return t===!1&&(t=await a.apply(n,e)),t})();let r=i.apply(n,e);return r===!1&&(r=a.apply(n,e)),r}}n.hooks=t}if(e.walkTokens){let t=this.defaults.walkTokens,r=e.walkTokens;n.walkTokens=function(e){let n=[];return r4(n,r.call(this,e)),t&&r4(n,t.call(this,e)),n}}this.defaults={...this.defaults,...n}}),this}setOptions(e){return this.defaults={...this.defaults,...e},this}lexer(e,t){return f2.lex(e,t??this.defaults)}parser(e,t){return g2.parse(e,t??this.defaults)}#t(e){return(t,n)=>{let r={...n},i={...this.defaults,...r},a=this.#n(!!i.silent,!!i.async);if(this.defaults.async===!0&&r.async===!1)return a(Error(`marked(): The async option was set to true by an extension. Remove async: false from the parse options object to return a Promise.`));if(typeof t>`u`||t===null)return a(Error(`marked(): input parameter is undefined or null`));if(typeof t!=`string`)return a(Error(`marked(): input parameter is of type `+Object.prototype.toString.call(t)+`, string expected`));if(i.hooks&&((i.async||this.#e||i.hooks!==this.defaults.hooks)&&Object.getPrototypeOf(i.hooks)===_2.prototype&&(i.hooks=Object.assign(Object.create(_2.prototype),i.hooks)),i.hooks.options=i,i.hooks.block=e),i.async)return(async()=>{let n=i.hooks?await i.hooks.preprocess(t):t,r=await(i.hooks?await i.hooks.provideLexer(e):e?f2.lex:f2.lexInline)(n,i),a=i.hooks?await i.hooks.processAllTokens(r):r;i.walkTokens&&await Promise.all(this.walkTokensWithExtensions(a,i.walkTokens,i.extensions));let o=await(i.hooks?await i.hooks.provideParser(e):e?g2.parse:g2.parseInline)(a,i);return i.hooks?await i.hooks.postprocess(o):o})().catch(a);let o=i.hooks;try{o&&(this.#e++,t=o.preprocess(t));let n=(i.hooks?i.hooks.provideLexer(e):e?f2.lex:f2.lexInline)(t,i);i.hooks&&(n=i.hooks.processAllTokens(n)),i.walkTokens&&this.walkTokensWithExtensions(n,i.walkTokens,i.extensions);let r=(i.hooks?i.hooks.provideParser(e):e?g2.parse:g2.parseInline)(n,i);return i.hooks&&(r=i.hooks.postprocess(r)),r}catch(e){return a(e)}finally{o&&this.#e--}}}#n(e,t){return n=>{let r=n instanceof Error?n:Error(String(n)),i=r.message+`
-Please report this to https://github.com/markedjs/marked.`;if(e){let e=`<p>An error occurred:</p><pre>`+ry(i,!0)+`</pre>`;return t?Promise.resolve(e):e}try{r.message=i}catch{}if(t)return Promise.reject(r);throw r}}};function Q(e,t){return i4.parse(e,t)}Q.options=Q.setOptions=function(e){return i4.setOptions(e),Q.defaults=i4.defaults,mh(Q.defaults),Q},Q.getDefaults=fh,Q.defaults=ph,Q.use=function(...e){return i4.use(...e),Q.defaults=i4.defaults,mh(Q.defaults),Q},Q.walkTokens=function(e,t){return i4.walkTokens(e,t)},Q.parseInline=function(e,t){return i4.parseInline(e,t)},Q.Parser=g2,Q.parser=g2.parse,Q.Renderer=m2,Q.TextRenderer=h2,Q.Lexer=f2,Q.lexer=f2.lex,Q.Tokenizer=u2,Q.Hooks=_2,Q.parse=Q,Q.options,Q.setOptions,Q.walkTokens,Q.parseInline,g2.parse,f2.lex;var a4={version:`0.1.0`,name:`Axiom`,sections:[{title:`Getting started`,pages:[{slug:`introduction`,title:`Introduction`,description:`An introduction to the Axiom programming language.`},{slug:`installation`,title:`Installation`,description:`Set up your Axiom development environment.`},{slug:`axiom`,title:`What's Axiom?`,description:`A high-level overview at what Axiom is and what it tries to achieve.`}]},{title:`CLI reference`,pages:[{slug:`help`,title:`Help`,description:`Know the different CLI commands.`},{slug:`version`,title:`Version`,description:`Know the build information of your current Axiom development environment.`}]}]},o4=[{name:`comment`,pattern:/\/\/[^\n]*|\/\*[\s\S]*?\*\//y},{name:`string`,pattern:/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/y},{name:`keyword`,pattern:/\b(?:let|main)\b/y},{name:`type`,pattern:/\b(?:proposition)\b/y},{name:`number`,pattern:/\b(?:0x[\da-fA-F]+|\d+(?:\.\d+)?)\b/y},{name:`function`,pattern:/\b[A-Za-z_]\w*(?=\s*\()/y},{name:`operator`,pattern:/[+\-*\/=<>!&|]+/y},{name:`identifier`,pattern:/[A-Za-z_]\w*/y}];function s4(e){let t=document.createDocumentFragment(),n=0,r=``,i=()=>{r&&=(t.append(document.createTextNode(r)),``)};for(;n<e.length;){let a=!1;for(let r of o4){r.pattern.lastIndex=n;let o=r.pattern.exec(e);if(!o||o.index!==n||o[0].length===0)continue;i();let s=document.createElement(`span`);s.className=`tok-${r.name}`,s.textContent=o[0],t.append(s),n+=o[0].length,a=!0;break}a||(r+=e[n++])}return i(),t}var c4=a4,l4=Object.assign({"./content/axiom.md":`# **Axiom**
+Please report this to https://github.com/markedjs/marked.`;if(e){let e=`<p>An error occurred:</p><pre>`+ry(i,!0)+`</pre>`;return t?Promise.resolve(e):e}try{r.message=i}catch{}if(t)return Promise.reject(r);throw r}}};function Q(e,t){return i4.parse(e,t)}Q.options=Q.setOptions=function(e){return i4.setOptions(e),Q.defaults=i4.defaults,mh(Q.defaults),Q},Q.getDefaults=fh,Q.defaults=ph,Q.use=function(...e){return i4.use(...e),Q.defaults=i4.defaults,mh(Q.defaults),Q},Q.walkTokens=function(e,t){return i4.walkTokens(e,t)},Q.parseInline=function(e,t){return i4.parseInline(e,t)},Q.Parser=g2,Q.parser=g2.parse,Q.Renderer=m2,Q.TextRenderer=h2,Q.Lexer=f2,Q.lexer=f2.lex,Q.Tokenizer=u2,Q.Hooks=_2,Q.parse=Q,Q.options,Q.setOptions,Q.walkTokens,Q.parseInline,g2.parse,f2.lex;var a4={version:`0.1.0`,name:`Axiom`,sections:[{title:`Getting started`,pages:[{slug:`introduction`,title:`Introduction`,description:`An introduction to the Axiom programming language.`},{slug:`installation`,title:`Installation`,description:`Set up your Axiom development environment.`},{slug:`axiom`,title:`What's Axiom?`,description:`A high-level overview at what Axiom is and what it tries to achieve.`},{slug:`roadmap`,title:`Roadmap to 0.1.0`,description:`A detailed roadmap for Axiom 0.1.0.`}]},{title:`CLI reference`,pages:[{slug:`errors_cli`,title:`Errors`,description:`Describes CLI errors.`},{slug:`help`,title:`Help`,description:`Know the different CLI commands.`},{slug:`version`,title:`Version`,description:`Know the build information of your current Axiom development environment.`}]}]},o4=[{name:`comment`,pattern:/\/\/[^\n]*|\/\*[\s\S]*?\*\//y},{name:`string`,pattern:/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/y},{name:`keyword`,pattern:/\b(?:main|use|as|let)\b/y},{name:`type`,pattern:/\b(?:proposition)\b/y},{name:`number`,pattern:/\b(?:0x[\da-fA-F]+|\d+(?:\.\d+)?)\b/y},{name:`function`,pattern:/\b[A-Za-z_]\w*(?=\s*\()/y},{name:`operator`,pattern:/[+\-*\/=<>!&|]+/y},{name:`identifier`,pattern:/[A-Za-z_]\w*/y}];function s4(e){let t=document.createDocumentFragment(),n=0,r=``,i=()=>{r&&=(t.append(document.createTextNode(r)),``)};for(;n<e.length;){let a=!1;for(let r of o4){r.pattern.lastIndex=n;let o=r.pattern.exec(e);if(!o||o.index!==n||o[0].length===0)continue;i();let s=document.createElement(`span`);s.className=`tok-${r.name}`,s.textContent=o[0],t.append(s),n+=o[0].length,a=!0;break}a||(r+=e[n++])}return i(),t}var c4=a4,l4=Object.assign({"./content/axiom.md":`# **Axiom**
 
 ## **Philosophy**
 
@@ -367,14 +367,8 @@ Mathematical reasoning should be an integral part of programming.
 
 Axiom should provide native constructs for expressing:
 
-- Propositions
-- Theorems
-- Proofs
-- Predicates
-- Quantifiers
-- Invariants
-- Preconditions and postconditions
-- Dependent constraints
+- Classical propositions.
+- Classical predicates.
 
 These constructs should allow developers to establish properties of their programs within the language itself.
 
@@ -406,13 +400,13 @@ Resource management should be statically determined through an ownership and bor
 
 The compiler should reason about:
 
-- Ownership
-- Resource lifetimes
-- Aliasing
-- Mutability
-- Borrowing relationships
-- Resource invalidation
-- Ownership transfer
+- Ownership.
+- Resource lifetimes.
+- Aliasing.
+- Mutability.
+- Borrowing relationships.
+- Resource invalidation.
+- Ownership transfer.
 
 These properties should be enforced without requiring runtime garbage collection or dynamic ownership tracking.
 
@@ -452,15 +446,9 @@ Where:
 
 - \\\\(N\\\\) is the size of the generic definition.
 - \\\\(K\\\\) is the number of instantiations.
-- \\\\(D\\\\) is the portion of the definition requiring specialization.
+- \\\\(D\\\\) is the number of branching points requiring specializations.
 
-### **9. Native Mathematical Foundations**
-
-Mathematical constructs should be directly expressible within the language rather than requiring external verification tools or artificial representations.
-
-The language should provide a coherent relationship between computation, types, propositions, and proofs.
-
-### **10. Actionable Diagnostics**
+### **9. Actionable Diagnostics**
 
 Compiler diagnostics should explain not only what failed, but why it failed.
 
@@ -475,33 +463,15 @@ Diagnostics should be structured, semantically meaningful, and capable of presen
 
 Diagnostic generation should remain independent of diagnostic presentation.
 
-## **Architectural Objectives**
-
-Axiom's compiler should be designed around a shared semantic representation that enables type checking, ownership analysis, borrowing analysis, generic specialization, and formal verification to cooperate.
-
-These systems should not operate as entirely independent mechanisms that repeatedly reconstruct the same information.
-
-Instead, semantic knowledge should be reusable across compilation phases.
-
-## **Non-Goals**
-
-Axiom does not aim to:
-
-- Guarantee safety through mandatory runtime checks.
-- Require runtime garbage collection.
-- Introduce runtime overhead solely for verification.
-- Require redundant specialization of generic definitions.
-- Sacrifice low-level control in exchange for safety.
-- Make formal verification dependent on external tools.
-- Treat unsafe code as inherently unverifiable.
-
 ## **Ultimate Goal**
 
 Axiom aims to establish a programming model in which performance, safety, and correctness reinforce one another rather than compete.
 
 The language should allow developers to express what a program computes, what properties it must satisfy, and why those properties hold, while allowing the compiler to produce efficient machine code without retaining the machinery used to establish its correctness.
 
-**The ultimate objective is to make correctness provable, safety intrinsic, and performance uncompromised.**`,"./content/help.md":`# Help
+**The ultimate objective is to make correctness provable, safety intrinsic, and performance uncompromised.**`,"./content/errors_cli.md":`# Errors
+
+`,"./content/help.md":`# Help
 
 The help command is used to print the different CLI commands and their respective options and purpose.
 
@@ -606,16 +576,99 @@ Axiom will change a lot along the coming months. We expect it to have the follow
 
 \`\`\`axiom
 // Illustrative example
+
+use std.io as io;
+
 main
 {
     let message = "Hello, Axiom!";
-    print(message);
+    io.print(message);
 }
 \`\`\`
 
 ## Explore the reference
 
-Use the navigation on the left to explore the language reference. Press **Ctrl+K** or **⌘K** to search the documentation.`,"./content/version.md":`# Version
+Use the navigation on the left to explore the language reference. Press **Ctrl+K** or **⌘K** to search the documentation.`,"./content/roadmap.md":`# Axiom — Roadmap to 0.1.0
+
+## 1. Project foundation
+
+- [x] Define and document the goals of Axiom.
+- [x] Establish the initial language specification.
+- [x] Set up automated builds and tests.
+- [x] Set up CI.
+- [x] Implement the initial CLI.
+- [x] Manage Formulas.
+- [x] Establish the documentation website.
+- [x] Ensure useful diagnostics.
+- [ ] Add an Errors subsection at each section and link it to the diagnostics.
+- [ ] Add end-to-end compilation tests.
+- [ ] Add an Educational section.
+- [ ] Publish the \`0.1.0\` release.
+
+## 2. The Forge language
+
+- [x] Implement source-file loading and management.
+- [x] Implement the lexer.
+  - [x] Token definitions and classification.
+  - [x] Identifier and keyword recognition.
+  - [x] Literal recognition.
+  - [x] Operator and punctuation recognition.
+  - [x] Source location tracking.
+  - [x] Lexical error reporting.
+  - [ ] Add lexical tests.
+- [ ] Implement the parser.
+  - [ ] Define the abstract syntax tree (AST).
+  - [ ] Implement parsing of declarations.
+  - [ ] Implement parsing of expressions.
+  - [ ] Implement parsing of types.
+  - [ ] Implement parsing of generic constructs.
+  - [ ] Implement syntax error reporting.
+  - [ ] Add parser tests.
+  - [ ] Manage compilation units.
+
+## 3. The Axiom language
+
+- [ ] Implement source-file loading and management.
+- [ ] Implement the lexer.
+  - [ ] Token definitions and classification.
+  - [ ] Identifier and keyword recognition.
+  - [ ] Literal recognition.
+  - [ ] Operator and punctuation recognition.
+  - [ ] Source location tracking.
+  - [ ] Lexical error reporting.
+  - [ ] Add lexical tests.
+- [ ] Implement the parser.
+  - [ ] Define the abstract syntax tree (AST).
+  - [ ] Implement parsing of declarations.
+  - [ ] Implement parsing of expressions.
+  - [ ] Implement parsing of types.
+  - [ ] Implement parsing of generic constructs.
+  - [ ] Implement syntax error reporting.
+  - [ ] Build the AST from the structural syntactic representation.
+  - [ ] Add parser tests.
+
+- [ ] Implement main.
+- [ ] Implement the behavior of modules and imports.
+- [ ] Implement fundamental types.
+- [ ] Implement safety effects system.
+- [ ] Implement visibility kinds and extern symbols.
+- [ ] Implement symbol and name resolution.
+- [ ] Implement lexical scopes and declaration lookup.
+- [ ] Implement type representation and checking.
+- [ ] Implement variables and declarations.
+- [ ] Implement control-flow constructs.
+- [ ] Establish compile-time evaluation semantics.
+- [ ] Add semantical tests.
+
+- [ ] Implement generic declarations and usage.
+- [ ] Implement generic type and function handling.
+- [ ] Define generic specialization and instantiation rules.
+- [ ] Add generic tests.
+
+- [ ] Implement the required AST-to-IR transformations.
+- [ ] Implement the IR lowering transformations to native instructions.
+- [ ] Implement executable generation.
+- [ ] Add IR, ISA and linking tests.`,"./content/version.md":`# Version
 
 
 
