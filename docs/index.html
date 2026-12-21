@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151821">
+    <meta name="description" content="The Axiom programming language documentation.">
+    <title>Axiom Docs</title>
+    <link rel="icon" type="image/svg+xml" href="./logo.svg">
+    <script type="module" crossorigin src="./assets/index-XjecCeww.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BIWysYR7.css">
+  </head>
+  <body>
+    <header>
+      <button id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <a class="brand" href="?page=introduction" aria-label="Axiom documentation home">
+        <img src="./logo.svg" alt="Axiom logo">
+        <strong>Axiom</strong>
+        <small>0.1.0</small>
+      </a>
+      <button id="search" aria-label="Search documentation">
+        ⌕ <span>Search documentation</span><kbd>Ctrl K</kbd>
+      </button>
+      <button id="theme" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+    </header>
+
+    <div class="layout">
+      <aside id="sidebar">
+        <nav id="nav" aria-label="Documentation"></nav>
+      </aside>
+      <main id="main">
+        <div id="crumb" aria-label="Breadcrumb"></div>
+        <article id="article" aria-live="polite"></article>
+        <div id="pager" aria-label="Page navigation"></div>
+      </main>
+      <aside id="toc" aria-label="On this page"></aside>
+    </div>
+
+    <dialog id="dialog" aria-label="Search documentation">
+      <div class="search-head">
+        <input id="query" placeholder="Search documentation…" autocomplete="off" aria-label="Search query">
+        <button id="close" aria-label="Close search">✕</button>
+      </div>
+      <div id="results" aria-live="polite"></div>
+    </dialog>
+
+  </body>
+</html>
