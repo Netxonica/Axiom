@@ -89,7 +89,7 @@ namespace Axiom::Forge
                     content += Core::Style::Normal;
                     content += " starting at ";
                     content += Core::Style::Path;
-                    content += path.string();
+                    content += path;
                     content.append(1uz, ':');
                     m_start.stringify(content);
                     content += Core::Style::Normal;
@@ -135,7 +135,7 @@ namespace Axiom::Forge
                     content += Core::Style::Normal;
                     content += " to end the multi-line comment starting at ";
                     content += Core::Style::Path;
-                    content += path.string();
+                    content += path;
                     content.append(1uz, ':');
                     m_start.stringify(content);
                     content += Core::Style::Normal;
@@ -148,7 +148,7 @@ namespace Axiom::Forge
                     content += Core::Style::Normal;
                     content += " to end the multi-line comment starting at ";
                     content += Core::Style::Path;
-                    content += path.string();
+                    content += path;
                     content.append(1uz, ':');
                     m_start.stringify(content);
                     content += Core::Style::Normal;
