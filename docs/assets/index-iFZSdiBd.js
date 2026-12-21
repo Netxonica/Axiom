@@ -559,7 +559,7 @@ First, make sure you accomplish the requirements listed above.
 Once that is done, clone the repository:
 
 \`\`\`shell
-git clone https://github.com/netxonica/axiom.git
+git clone https://github.com/Netxonica/Axiom.git
 cd axiom
 \`\`\`
 
