@@ -76,6 +76,7 @@ namespace Axiom::Forge
                     m_position.stringify(content);
                 break;
                 default:
+                break;
             }
             content += Core::Style::Normal;
             content += ":\n\t";
