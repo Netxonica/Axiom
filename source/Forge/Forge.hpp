@@ -142,6 +142,7 @@ namespace Axiom::Forge
                             context = General;
                         break;
                         case '*':
+                        break;
                     }
             }
             character == '\n' ? position++ : ++position;

@@ -38,21 +38,21 @@ namespace Axiom::Core::File
         }
         std::string content;
         bool result = false;
-        content.resize_and_overwrite(size, [path, &result](char* data, const std::size_t size)
+        content.resize_and_overwrite(size, [path, &result](char* data, const std::size_t rsize)
         noexcept
         {
-            const std::size_t psize = size - 1uz;
+            const std::size_t psize = rsize - 1uz;
             data[psize] = '\n';
             std::ifstream stream(path, std::ios_base::binary);
             if(not stream.is_open() or stream.fail())
             {
                 result = true;
-                return size;
+                return rsize;
             }
             stream.read(data, static_cast<std::streamsize>(psize));
             if(not stream)
                 result = true;
-            return size;
+            return rsize;
         });
         if(result)
         {
