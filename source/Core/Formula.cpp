@@ -16,7 +16,7 @@ namespace Axiom::Core
         forge += ".forge";
         if(not Folder::Exists(path))
         {
-            Error{20uz, name, path.string().c_str()}.report();
+            Error{20uz, name, path.c_str()}.report();
             return std::nullopt;
         }
         else if(not Folder::Exists(cache))
