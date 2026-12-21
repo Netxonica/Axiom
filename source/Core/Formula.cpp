@@ -36,7 +36,7 @@ namespace Axiom::Core
         }
         else if(not File::Exists(forge))
         {
-            Error{24uz, name, forge.c_str()}.report();
+            Error{24uz, name, forge.string().c_str()}.report();
             return std::nullopt;
         }
         return Formula{std::move(cache), std::move(output), std::move(source), std::move(forge)};
